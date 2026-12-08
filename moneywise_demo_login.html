@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102d3b">
+<title>MoneyWise — Your Money, Your Future</title>
+<style>
+:root{--navy:#102d3b;--teal:#147d6b;--mint:#dff4ed;--ink:#18313b;--muted:#647780;--bg:#f3f8f7;--white:#fff;--line:#e1eae7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:18px}.hero{background:linear-gradient(135deg,#102d3b,#176b68);color:#fff;padding:26px;border-radius:24px;margin:0 0 18px}
+.brand{font-size:23px;font-weight:800;letter-spacing:.3px}.tag{color:#c9e7df;font-size:12px;letter-spacing:1px}.hero h1{font-size:clamp(30px,7vw,48px);line-height:1.08;margin:34px 0 12px}.hero p{max-width:580px;color:#d6e9e6;font-size:18px}
+button{border:0;border-radius:12px;background:var(--teal);color:#fff;padding:12px 16px;font-weight:750;font-size:15px;cursor:pointer}button.light{background:#fff;color:var(--navy)}button.ghost{background:#eaf4f1;color:var(--teal)}button:focus,input:focus{outline:3px solid #9bd8c9;outline-offset:2px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px}nav button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;font-weight:600}nav button.active{background:var(--navy);color:#fff}
+.panel{display:none}.panel.active{display:block}.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;margin:0 0 16px;box-shadow:0 5px 18px #18313b08}
+h2{font-size:27px;margin:0 0 12px}h3{font-size:20px;margin:0 0 10px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.stat{background:#f7faf9;border:1px solid var(--line);border-radius:17px;padding:17px}.stat strong{display:block;font-size:28px;margin-top:4px}.stat small{color:var(--muted)}
+label{display:block;font-weight:650;margin:12px 0 6px}input{width:100%;padding:13px;border:1px solid #cfdad7;border-radius:12px;font:inherit;color:var(--ink);background:#fff}
+.row{display:flex;gap:10px;align-items:end}.row>*{flex:1;min-width:0}.row button{flex:0 0 auto}.entry{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.entry:last-child{border-bottom:0}.entry button{padding:8px 11px}
+.progress{height:12px;border-radius:99px;background:#e9efed;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:#38a58c;width:0}
+.chart{height:210px;display:flex;align-items:end;gap:12px;padding:18px 8px 4px;border-bottom:1px solid var(--line)}
+.barcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:7px;min-width:0}.bar{width:min(42px,75%);min-height:3px;background:linear-gradient(180deg,#42b79a,#147d6b);border-radius:9px 9px 3px 3px}.barval{font-size:11px;color:var(--muted);white-space:nowrap}.barlabel{font-size:12px;color:var(--muted)}
+.category-chart{display:grid;gap:14px;margin-top:16px}.category-row{display:grid;grid-template-columns:minmax(78px,110px) 1fr auto;gap:10px;align-items:center}.category-name{font-weight:650;font-size:14px}.category-track{height:13px;background:#e9efed;border-radius:99px;overflow:hidden}.category-fill{height:100%;background:linear-gradient(90deg,#42b79a,#147d6b);border-radius:99px;min-width:0}.category-amount{font-size:14px;font-weight:750;white-space:nowrap}.category-empty{padding:14px;background:#f7faf9;border-radius:14px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+.lesson{padding:16px 0;border-bottom:1px solid var(--line)}.lesson:last-child{border:0}.result{background:#f2f8f6;border:1px solid var(--line);border-radius:17px;padding:18px;margin-top:16px}.result strong{font-size:30px}
+@media(max-width:560px){.wrap{padding:12px}.hero{padding:22px}.card{padding:18px}.grid{grid-template-columns:1fr}.row{flex-wrap:wrap}.row button{width:100%}.chart{gap:5px}}
+
+.auth-screen{position:fixed;inset:0;z-index:20;background:linear-gradient(145deg,#102d3b,#176b68);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.auth-card{width:min(100%,460px);background:#fff;border-radius:24px;padding:24px;box-shadow:0 18px 60px #071d2580}
+.auth-brand{font-size:25px;font-weight:850;color:var(--navy);margin-bottom:4px}
+.auth-switch{display:flex;gap:8px;margin:20px 0}
+.auth-switch button{flex:1;background:#eef5f2;color:var(--ink)}
+.auth-switch button.active{background:var(--navy);color:#fff}
+.auth-form{display:none}.auth-form.active{display:block}
+.auth-help{font-size:13px;color:var(--muted);background:#f3f8f7;padding:12px;border-radius:12px;margin-top:14px}
+.profile-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#eaf4f1;padding:10px 12px;border-radius:14px;margin:0 0 14px;font-size:14px}
+.profile-strip button{padding:8px 11px;font-size:13px}
+.hidden{display:none!important}
+
+</style>
+</head>
+<body>
+
+<div id="authScreen" class="auth-screen">
+ <div class="auth-card">
+  <div class="auth-brand">◇ MoneyWise</div>
+  <p class="muted" style="margin:0">Your money habits, your own practice space.</p>
+  <div class="auth-switch">
+   <button id="signupTab" class="active" type="button" onclick="showAuthForm('signup')">Create profile</button>
+   <button id="loginTab" type="button" onclick="showAuthForm('login')">Returning user</button>
+  </div>
+  <form id="signupForm" class="auth-form active" onsubmit="createDemoProfile(event)">
+   <h2 style="font-size:23px">Create your profile</h2>
+   <p class="muted">Choose a display name to start a separate practice space on this device.</p>
+   <label for="newProfileName">Display name</label>
+   <input id="newProfileName" maxlength="30" autocomplete="nickname" placeholder="e.g. Alex" required>
+   <button type="submit" style="width:100%;margin-top:16px">Create profile</button>
+  </form>
+  <form id="loginForm" class="auth-form" onsubmit="continueDemoProfile(event)">
+   <h2 style="font-size:23px">Welcome back</h2>
+   <p class="muted">Choose a profile already saved in this browser.</p>
+   <label for="savedProfileSelect">Saved profile</label>
+   <select id="savedProfileSelect" style="width:100%;padding:13px;border:1px solid #cfdad7;border-radius:12px;font:inherit;color:var(--ink);background:#fff"></select>
+   <button type="submit" style="width:100%;margin-top:16px">Continue</button>
+  </form>
+  <div class="auth-help"><strong>Prototype notice:</strong> This is a local demo profile, not a real secure account. No email or password is collected. Profiles and practice data stay in this browser on this device. Do not enter bank details, passwords or OTPs.</div>
+ </div>
+</div>
+
+<div class="wrap">
+<header class="hero">
+  <div class="brand">◇ MoneyWise</div><div class="tag">SMARTER MONEY HABITS START HERE</div>
+  <h1>Your Money,<br>Your Future.</h1>
+  <p>Build confidence with simple tools for budgeting, saving and learning how money works.</p>
+  <button class="light" onclick="showTab('budget')">Explore your budget</button>
+</header>
+<div id="profileStrip" class="profile-strip hidden"><span>Practice profile: <strong id="activeProfileName"></strong></span><button class="ghost" onclick="logoutDemo()">Switch profile</button></div>
+<nav aria-label="Main navigation">
+  <button class="active" data-tab="home" onclick="showTab('home')">Home</button>
+  <button data-tab="dashboard" onclick="showTab('dashboard')">Dashboard</button>
+  <button data-tab="budget" onclick="showTab('budget')">Budget</button>
+  <button data-tab="savings" onclick="showTab('savings')">Savings goal</button>
+  <button data-tab="learn" onclick="showTab('learn')">Learn</button>
+  <button data-tab="calculator" onclick="showTab('calculator')">Calculator</button>
+</nav>
+
+<section id="home" class="panel active">
+ <div class="card"><h2>Welcome to MoneyWise</h2><p class="muted">A simple practice space to understand where money goes, set a savings target and learn the basics.</p><button onclick="showTab('dashboard')">Open dashboard</button></div>
+ <div class="grid">
+  <div class="stat"><small>Practice monthly budget</small><strong id="homeBudget">₹5,000</strong><small>Sample amount only</small></div>
+  <div class="stat"><small>Expenses entered</small><strong id="homeSpent">₹0</strong><small>Based on your practice entries</small></div>
+ </div>
+</section>
+
+<section id="dashboard" class="panel">
+ <div class="card"><h2>Your dashboard</h2><p class="muted">A quick overview of your practice budget and savings.</p>
+  <div class="grid">
+   <div class="stat"><small>Monthly budget</small><strong id="dashBudget">₹5,000</strong></div>
+   <div class="stat"><small>Spent so far</small><strong id="dashSpent">₹0</strong></div>
+   <div class="stat"><small>Remaining budget</small><strong id="dashRemaining">₹5,000</strong></div>
+   <div class="stat"><small>Savings progress</small><strong id="dashSavings">0%</strong><small id="dashSavingsDetail">No goal set yet</small></div>
+  </div>
+ </div>
+ <div class="card">
+  <h2>Monthly spending chart</h2>
+  <p class="muted">This chart groups the expenses you enter by month. Add expenses in the Budget tab to update it.</p>
+  <div id="spendingChart" class="chart" role="img" aria-label="Monthly spending chart"></div>
+  <p id="chartCaption" class="muted">No expenses recorded yet. Add a practice expense to see your chart.</p>
+ </div>
+ <div class="card"><h3>Spending by category</h3><p class="muted">See where your practice spending goes. Bars update automatically when you add or remove expenses.</p><div id="categoryChart" class="category-chart" role="img" aria-label="Spending by category chart"></div><div id="breakdown"></div></div>
+</section>
+
+<section id="budget" class="panel">
+ <div class="card"><h2>Expense tracker</h2><p class="muted">Use sample values only. Entries are saved in this browser on this device.</p>
+  <label for="budgetInput">Practice monthly budget (₹)</label><div class="row"><input id="budgetInput" type="number" min="0" step="1" value="5000"><button onclick="setBudget()">Set budget</button></div>
+  <div class="row" style="margin-top:14px"><span class="muted">Spent</span><strong id="spentLine">₹0</strong></div><div class="progress"><span id="budgetBar"></span></div>
+  <div class="row"><span class="muted">Remaining</span><strong id="remainingLine">₹5,000</strong></div>
+  <h3 style="margin-top:24px">Add an expense</h3>
+  <label for="expenseName">Expense name</label><input id="expenseName" placeholder="e.g. Lunch" maxlength="45">
+  <label for="expenseCategory">Category</label><select id="expenseCategory" style="width:100%;padding:13px;border:1px solid #cfdad7;border-radius:12px;font:inherit;color:var(--ink);background:#fff"><option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Education</option><option>Health</option><option>Entertainment</option><option>Other</option></select>
+  <div class="row"><div><label for="expenseAmount">Amount (₹)</label><input id="expenseAmount" type="number" min="1" step="1" placeholder="e.g. 100"></div><div><label for="expenseDate">Date</label><input id="expenseDate" type="date"></div><button onclick="addExpense()">Add expense</button></div>
+  <h3 style="margin-top:22px">Your expenses</h3>
+  <label for="categoryFilter">Filter by category</label><select id="categoryFilter" onchange="renderExpenseList()" style="width:100%;padding:13px;border:1px solid #cfdad7;border-radius:12px;font:inherit;color:var(--ink);background:#fff"><option value="all">All categories</option><option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Education</option><option>Health</option><option>Entertainment</option><option>Other</option></select>
+  <div id="filterSummary" class="muted" style="margin-top:10px"></div><div id="expenseList"><p class="muted">No expenses yet. Add a practice expense above.</p></div>
+ </div>
+</section>
+
+<section id="savings" class="panel">
+ <div class="card"><h2>Savings goal</h2><p class="muted">Set a pretend goal and add practice savings to see your progress.</p>
+  <label for="goalName">Goal name</label><input id="goalName" placeholder="e.g. New phone">
+  <label for="goalTarget">Target amount (₹)</label><input id="goalTarget" type="number" min="1" placeholder="e.g. 10000">
+  <button style="margin-top:12px" onclick="saveGoal()">Save goal</button>
+  <div id="goalDisplay" style="margin-top:20px"><p class="muted">No goal set yet.</p></div>
+  <label for="savingAdd">Add practice savings (₹)</label><div class="row"><input id="savingAdd" type="number" min="1" placeholder="e.g. 500"><button onclick="addSaving()">Add savings</button></div>
+ </div>
+</section>
+
+<section id="learn" class="panel">
+ <div class="card"><h2>Money lessons</h2>
+  <div class="lesson"><h3>1. Budgeting</h3><p class="muted">A budget is a plan for how you will use money. It helps compare money coming in with money going out.</p></div>
+  <div class="lesson"><h3>2. Saving</h3><p class="muted">Saving means setting aside part of your money for a future need or goal.</p></div>
+  <div class="lesson"><h3>3. Compound growth</h3><p class="muted">Compounding happens when growth is added to an amount, so future growth can build on earlier growth. Actual returns are not guaranteed.</p></div>
+  <div class="lesson"><h3>4. Needs and wants</h3><p class="muted">Needs are essentials. Wants are things you would like but can often plan for later.</p></div>
+  <div class="lesson"><h3>5. Be careful online</h3><p class="muted">Never share passwords, PINs or one-time passcodes. Be cautious of anyone promising guaranteed high returns.</p></div>
+ </div>
+</section>
+
+<section id="calculator" class="panel">
+ <div class="card"><h2>Compound interest calculator</h2><p class="muted">Explore how an amount could grow when interest is added each year. This is a learning estimate, not a promise of investment returns.</p>
+  <label for="principal">Starting amount (₹)</label><input id="principal" type="number" min="0" value="10000">
+  <label for="rate">Annual interest rate (%)</label><input id="rate" type="number" min="0" max="100" step="0.1" value="8">
+  <label for="years">Number of years</label><input id="years" type="number" min="0" max="100" value="5">
+  <button style="margin-top:14px" onclick="calculate()">Calculate growth</button>
+  <div class="result"><span class="muted">Estimated future value</span><br><strong id="calcResult">₹14,693.28</strong><p id="calcDetail" class="muted">Estimated growth: ₹4,693.28 over 5 years.</p></div>
+  <p class="note">Assumes annual compounding at a fixed rate, with no extra deposits, withdrawals, fees or taxes. Actual savings and investment returns can differ and may be negative.</p>
+ </div>
+</section>
+
+<p class="note">MoneyWise is an educational prototype. It does not connect to banks, move money, or provide investment advice. Do not enter bank details, passwords, OTPs or other private information. Practice data is stored only in this browser and may be lost if browser data is cleared.</p>
+</div>
+<script>
+const KEY='moneywise_v3_data';
+const PROFILE_KEY='moneywise_demo_profiles_v1';
+const ACTIVE_KEY='moneywise_demo_active_v1';
+let state={budget:5000,expenses:[],goal:null,saved:0};
+let profiles=[];
+let activeProfile=null;
+function safeRead(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}}
+function profileDataKey(id){return KEY+'_profile_'+id}
+function loadProfiles(){
+ profiles=safeRead(PROFILE_KEY,[]);
+ if(!Array.isArray(profiles))profiles=[];
+ // Preserve any data from the earlier single-profile prototype by moving a copy into a default profile.
+ if(!profiles.length){
+  const legacy=localStorage.getItem(KEY);
+  if(legacy){
+   const id='profile_'+Date.now();
+   profiles=[{id,name:'My MoneyWise'}];
+   try{localStorage.setItem(profileDataKey(id),legacy)}catch(e){}
+   try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profiles))}catch(e){}
+  }
+ }
+ refreshProfileChoices();
+ const remembered=localStorage.getItem(ACTIVE_KEY);
+ if(remembered && profiles.some(p=>p.id===remembered))activateProfile(remembered);
+}
+function refreshProfileChoices(){
+ const select=document.getElementById('savedProfileSelect');
+ if(!select)return;
+ select.innerHTML='';
+ profiles.forEach(p=>{const option=document.createElement('option');option.value=p.id;option.textContent=p.name;select.append(option)});
+ document.getElementById('loginTab').disabled=!profiles.length;
+}
+function activateProfile(id){
+ const profile=profiles.find(p=>p.id===id);if(!profile)return;
+ activeProfile=profile;
+ state={budget:5000,expenses:[],goal:null,saved:0,...safeRead(profileDataKey(id),{})};
+ try{localStorage.setItem(ACTIVE_KEY,id)}catch(e){}
+ document.getElementById('authScreen').classList.add('hidden');
+ document.getElementById('profileStrip').classList.remove('hidden');
+ document.getElementById('activeProfileName').textContent=profile.name;
+ render();
+}
+function createDemoProfile(event){
+ event.preventDefault();
+ const name=document.getElementById('newProfileName').value.trim();
+ if(!name){alert('Enter a display name.');return}
+ const id='profile_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
+ const profile={id,name:name.slice(0,30)};
+ profiles.push(profile);
+ try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profiles));localStorage.setItem(profileDataKey(id),JSON.stringify({budget:5000,expenses:[],goal:null,saved:0}))}catch(e){alert('This browser could not save the profile. Check available storage.');return}
+ refreshProfileChoices();activateProfile(id);
+}
+function continueDemoProfile(event){
+ event.preventDefault();
+ const id=document.getElementById('savedProfileSelect').value;
+ if(!id){alert('Create a profile first.');return}
+ activateProfile(id);
+}
+function showAuthForm(which){
+ document.getElementById('signupForm').classList.toggle('active',which==='signup');
+ document.getElementById('loginForm').classList.toggle('active',which==='login');
+ document.getElementById('signupTab').classList.toggle('active',which==='signup');
+ document.getElementById('loginTab').classList.toggle('active',which==='login');
+}
+function logoutDemo(){
+ activeProfile=null;
+ try{localStorage.removeItem(ACTIVE_KEY)}catch(e){}
+ document.getElementById('profileStrip').classList.add('hidden');
+ document.getElementById('authScreen').classList.remove('hidden');
+ refreshProfileChoices();showAuthForm(profiles.length?'login':'signup');
+}
+function load(){loadProfiles()}
+function persist(){if(!activeProfile)return;try{localStorage.setItem(profileDataKey(activeProfile.id),JSON.stringify(state))}catch(e){}}
+function money(n){return '₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
+function showTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});render()}
+function setBudget(){const n=Number(document.getElementById('budgetInput').value);if(!Number.isFinite(n)||n<0){alert('Enter a valid budget amount.');return}state.budget=n;persist();render()}
+function addExpense(){const name=document.getElementById('expenseName').value.trim(),amount=Number(document.getElementById('expenseAmount').value),date=document.getElementById('expenseDate').value||new Date().toISOString().slice(0,10),category=document.getElementById('expenseCategory').value;if(!name||!Number.isFinite(amount)||amount<=0){alert('Enter an expense name and a positive amount.');return}state.expenses.push({id:Date.now()+Math.random(),name,amount,date,category});persist();document.getElementById('expenseName').value='';document.getElementById('expenseAmount').value='';render()}
+function removeExpense(id){state.expenses=state.expenses.filter(e=>e.id!==id);persist();render()}
+function renderExpenseList(){const list=document.getElementById('expenseList'),filter=document.getElementById('categoryFilter').value;list.innerHTML='';const entries=state.expenses.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).filter(e=>filter==='all'||(e.category||'Other')===filter);const total=entries.reduce((sum,e)=>sum+Number(e.amount||0),0);document.getElementById('filterSummary').textContent=entries.length+' expense'+(entries.length===1?'':'s')+' · '+money(total)+' in this view';if(!entries.length){list.innerHTML='<p class="muted">No expenses in this category yet.</p>';return}entries.forEach(e=>{const d=document.createElement('div');d.className='entry';const info=document.createElement('div');info.textContent=e.name+' · '+(e.category||'Other')+' · '+(e.date||'Date not set')+' · '+money(e.amount);const btn=document.createElement('button');btn.className='ghost';btn.textContent='Remove';btn.onclick=()=>removeExpense(e.id);d.append(info,btn);list.append(d)})}
+function saveGoal(){const name=document.getElementById('goalName').value.trim(),target=Number(document.getElementById('goalTarget').value);if(!name||!Number.isFinite(target)||target<=0){alert('Enter a goal name and a positive target.');return}state.goal={name,target};persist();render()}
+function addSaving(){const n=Number(document.getElementById('savingAdd').value);if(!state.goal){alert('Save a goal first.');return}if(!Number.isFinite(n)||n<=0){alert('Enter a positive savings amount.');return}state.saved+=n;persist();document.getElementById('savingAdd').value='';render()}
+function calculate(){const p=Number(document.getElementById('principal').value),r=Number(document.getElementById('rate').value),y=Number(document.getElementById('years').value);if(![p,r,y].every(Number.isFinite)||p<0||r<0||r>100||y<0||y>100){alert('Enter valid non-negative values.');return}const v=p*Math.pow(1+r/100,y);document.getElementById('calcResult').textContent=money(v);document.getElementById('calcDetail').textContent='Estimated growth: '+money(v-p)+' over '+y+' years.'}
+function renderChart(){const el=document.getElementById('spendingChart');el.innerHTML='';const now=new Date(),months=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),label:d.toLocaleString('en-IN',{month:'short'})})}const vals=months.map(m=>state.expenses.filter(e=>(e.date||'').slice(0,7)===m.key).reduce((s,e)=>s+e.amount,0));const max=Math.max(1,...vals);months.forEach((m,i)=>{const col=document.createElement('div');col.className='barcol';const val=document.createElement('div');val.className='barval';val.textContent=vals[i]?money(vals[i]):'₹0';const bar=document.createElement('div');bar.className='bar';bar.style.height=Math.max(3,vals[i]/max*135)+'px';bar.title=m.label+': '+money(vals[i]);const lab=document.createElement('div');lab.className='barlabel';lab.textContent=m.label;col.append(val,bar,lab);el.append(col)});const total=vals.reduce((a,b)=>a+b,0);document.getElementById('chartCaption').textContent=total?'Total recorded over the last six calendar months: '+money(total)+'.':'No expenses recorded in the last six months. Add a dated practice expense to see a bar.'}
+function render(){const spent=state.expenses.reduce((s,e)=>s+e.amount,0),remaining=state.budget-spent;['homeBudget','dashBudget'].forEach(id=>document.getElementById(id).textContent=money(state.budget));document.getElementById('homeSpent').textContent=money(spent);document.getElementById('dashSpent').textContent=money(spent);document.getElementById('dashRemaining').textContent=money(remaining);document.getElementById('spentLine').textContent=money(spent);document.getElementById('remainingLine').textContent=money(remaining);document.getElementById('budgetInput').value=state.budget;document.getElementById('budgetBar').style.width=(state.budget>0?Math.min(100,spent/state.budget*100):0)+'%';document.getElementById('dashSavings').textContent=state.goal?Math.min(100,Math.round(state.saved/state.goal.target*100))+'%':'0%';document.getElementById('dashSavingsDetail').textContent=state.goal?money(state.saved)+' of '+money(state.goal.target)+' · '+state.goal.name:'No goal set yet';
+renderExpenseList();
+const gd=document.getElementById('goalDisplay');if(state.goal){const pct=Math.min(100,state.saved/state.goal.target*100);gd.innerHTML='<h3></h3><p class="muted"></p><div class="progress"><span></span></div><p class="muted"></p>';gd.querySelector('h3').textContent=state.goal.name;gd.querySelector('p').textContent=money(state.saved)+' saved of '+money(state.goal.target);gd.querySelector('.progress span').style.width=pct+'%';gd.querySelectorAll('p')[1].textContent=Math.round(pct)+'% of goal'}else gd.innerHTML='<p class="muted">No goal set yet.</p>';
+const totals={};state.expenses.forEach(e=>{const cat=e.category||'Other';totals[cat]=(totals[cat]||0)+Number(e.amount||0)});const sorted=Object.entries(totals).sort((a,b)=>b[1]-a[1]);const categoryChart=document.getElementById('categoryChart');categoryChart.innerHTML='';const bd=document.getElementById('breakdown');bd.innerHTML='';const categoryTotal=sorted.reduce((sum,item)=>sum+item[1],0);if(!sorted.length){categoryChart.innerHTML='<div class="category-empty">No category spending yet. Add an expense in the Budget tab to see your chart.</div>';}else{sorted.forEach(([name,value])=>{const row=document.createElement('div');row.className='category-row';const label=document.createElement('div');label.className='category-name';label.textContent=name;const track=document.createElement('div');track.className='category-track';const fill=document.createElement('div');fill.className='category-fill';fill.style.width=(categoryTotal?value/categoryTotal*100:0)+'%';track.append(fill);const amount=document.createElement('div');amount.className='category-amount';amount.textContent=money(value);row.append(label,track,amount);categoryChart.append(row);const line=document.createElement('div');line.className='entry';const left=document.createElement('span');left.textContent=name+' · '+(categoryTotal?Math.round(value/categoryTotal*100):0)+'%';const right=document.createElement('strong');right.textContent=money(value);line.append(left,right);bd.append(line)});}renderChart()}
+load();document.getElementById('expenseDate').value=new Date().toISOString().slice(0,10);if(!activeProfile){document.getElementById('authScreen').classList.remove('hidden');document.getElementById('profileStrip').classList.add('hidden')}calculate();
+</script>
+</body></html>
